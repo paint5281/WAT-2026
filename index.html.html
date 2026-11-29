@@ -4,15 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Work & Travel USA 2026–2027 Guide</title>
+  <meta name="description" content="คู่มือ Work & Travel USA 2026–2027: แผนที่ Tax & ค่าครองชีพ 50 รัฐ, แบบทดสอบค้นหารัฐและงานที่ใช่ 35 ข้อ, และเครื่องคำนวณรายได้คร่าวๆ" />
+  <!-- Open Graph Meta Tags สำหรับแสดงตัวอย่างลิงก์สวยๆ เมื่อแชร์ลง LINE / Facebook -->
+  <meta property="og:title" content="✈️ Work & Travel USA 2026–2027 Guide" />
+  <meta property="og:description" content="เช็กแผนที่ภาษี & ค่าครองชีพ 50 รัฐ, ทำแบบทดสอบ 35 ข้อค้นหารัฐและงานที่เหมาะกับคุณ, พร้อมคำนวณรายได้คร่าวๆ" />
+  <meta property="og:type" content="website" />
+  <!-- Favicon รูปเครื่องบิน -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>" />
+
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- D3.js & TopoJSON for Interactive US Map -->
+  <!-- D3.js & TopoJSON สำหรับแผนที่สหรัฐอเมริกาแบบ Interactive -->
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-  <!-- Google Fonts: Prompt (Thai UI) & Oswald (Stylized US Map Labels) -->
+  <!-- Google Fonts: Prompt (ภาษาไทย) & Oswald (ชื่อรัฐบนแผนที่) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
       theme: {
@@ -24,6 +33,7 @@
       },
     };
   </script>
+
   <style>
     body {
       font-family: 'Prompt', sans-serif;
@@ -49,7 +59,7 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Interactive US Map Styles */
+    /* สไตล์สำหรับแผนที่สหรัฐอเมริกาแบบ Interactive */
     .us-map-wrapper {
       background-color: #b0ccd9;
     }
@@ -93,7 +103,7 @@
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
 
-  <!-- Sticky Top Navigation -->
+  <!-- แถบนำทางด้านบน (Sticky Header) -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-6xl mx-auto px-3 sm:px-6">
       <div class="flex items-center justify-between py-3">
@@ -114,7 +124,7 @@
         </span>
       </div>
 
-      <!-- 3 Interactive Tabs -->
+      <!-- เมนูสลับ 3 แท็บหลัก -->
       <nav class="grid grid-cols-3 gap-1.5 sm:gap-2 pb-2.5" aria-label="Main Tabs">
         <button onclick="switchTab('tab2')" id="btn-tab2"
           class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm">
@@ -135,25 +145,25 @@
     </div>
   </header>
 
-  <!-- Main Content Container -->
+  <!-- พื้นที่เนื้อหาหลัก -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-6">
 
-    <!-- ==================== TAB 1: INTERACTIVE US MAP — TAX & COST OF LIVING 2026 ==================== -->
+    <!-- ==================== แท็บที่ 1: แผนที่ TAX & ค่าครองชีพ 2026 ==================== -->
     <section id="tab2" class="tab-pane active space-y-4">
-      <!-- Compact Top Control Bar -->
+      <!-- แถบควบคุมด้านบน -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <!-- Left: Checkboxes & Helper -->
+        <!-- ตัวเลือกหัวข้อ Tax / ค่าครองชีพ -->
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <span class="text-xs sm:text-sm font-bold text-slate-700">เลือกดูข้อมูล:</span>
 
-          <!-- Tax Toggle Checkbox -->
+          <!-- ปุ่มติ๊กเลือก Tax -->
           <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 cursor-pointer transition select-none bg-red-50/70 border-red-200 hover:border-red-400" id="lbl-toggle-tax">
             <input type="checkbox" id="toggle-tax" checked onchange="handleMetricToggle('tax')" class="w-4 h-4 accent-red-600 rounded cursor-pointer" />
             <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
             <span class="text-xs sm:text-sm font-bold text-red-900">Tax (ภาษี)</span>
           </label>
 
-          <!-- COL Toggle Checkbox -->
+          <!-- ปุ่มติ๊กเลือก ค่าครองชีพ -->
           <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 cursor-pointer transition select-none bg-emerald-50/70 border-emerald-200 hover:border-emerald-400" id="lbl-toggle-col">
             <input type="checkbox" id="toggle-col" checked onchange="handleMetricToggle('col')" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
@@ -165,7 +175,7 @@
           </span>
         </div>
 
-        <!-- Right: Search + Selection Counter + Clear -->
+        <!-- ช่องค้นหารัฐ + ตัวนับรัฐที่เลือก + ปุ่มล้างค่า -->
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
           <div class="relative flex-1 sm:w-56">
             <input type="text" id="map-state-search" list="us-states-datalist" onchange="handleMapSearchSelect(this)"
@@ -186,24 +196,24 @@
         </div>
       </div>
 
-      <!-- MAIN 75% / 25% SPLIT LAYOUT -->
+      <!-- โครงสร้างแบ่งหน้าจอ 75% (ซ้าย: แผนที่) / 25% (ขวา: ข้อมูลและเปรียบเทียบ) -->
       <div class="grid grid-cols-1 lg:grid-cols-[75%_25%] gap-4 items-stretch">
 
-        <!-- LEFT 75%: INTERACTIVE STYLIZED US MAP -->
+        <!-- ฝั่งซ้าย 75%: แผนที่สหรัฐอเมริกา -->
         <div class="us-map-wrapper rounded-2xl border border-slate-300/80 shadow-sm relative overflow-hidden flex flex-col justify-between min-h-[340px] sm:min-h-[480px] lg:min-h-[600px]">
-          <!-- Map Mode Pill (Top-Left) -->
+          <!-- ป้ายบอกโหมดแผนที่ (มุมซ้ายบน) -->
           <div class="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5 pointer-events-none">
             <span id="map-mode-badge" class="px-3 py-1 rounded-full bg-white/90 backdrop-blur text-slate-800 text-xs font-bold shadow-sm border border-slate-200">
               ⚪ โหมดแสดงทั้ง Tax & ค่าครองชีพ (แผนที่สีขาวปกติ)
             </span>
           </div>
 
-          <!-- SVG Map Container -->
+          <!-- พื้นที่เรนเดอร์ SVG แผนที่ -->
           <div id="us-map-container" class="w-full flex-1 flex items-center justify-center p-1 sm:p-2">
             <div id="map-loading" class="text-slate-700 text-sm font-semibold py-20">กำลังโหลดแผนที่สหรัฐอเมริกา...</div>
           </div>
 
-          <!-- Dynamic Gradient Legend (Bottom-Right) -->
+          <!-- แถบไล่เฉดสีคำอธิบาย (มุมขวาล่าง) -->
           <div id="map-legend" class="hidden absolute bottom-3 right-3 z-10 bg-white/92 backdrop-blur rounded-xl px-3 py-2 shadow-md border border-slate-200/80">
             <div id="map-legend-title" class="text-[11px] font-bold text-slate-800 mb-1">ระดับภาษี (Tax)</div>
             <div class="flex items-center gap-2">
@@ -213,21 +223,20 @@
             </div>
           </div>
 
-          <!-- Floating Hover Tooltip -->
+          <!-- Tooltip ลอยเมื่อเอาเมาส์ชี้รัฐ -->
           <div id="map-tooltip" class="hidden fixed z-50 pointer-events-none bg-slate-900/95 text-white rounded-xl px-3 py-2 text-xs shadow-xl max-w-[230px]"></div>
         </div>
 
-        <!-- RIGHT 25%: INFO & COMPARISON PANEL (SPLIT INTO PART 1 TOP & PART 2 BOTTOM) -->
+        <!-- ฝั่งขวา 25%: แบ่งเป็น 2 ส่วนบน-ล่าง -->
         <div class="flex flex-col gap-3.5 min-w-0">
 
-          <!-- PART 1 (TOP): ACTIVE STATE INFO -->
+          <!-- ส่วนที่ 1 (บน): ข้อมูลรัฐที่เลือกอยู่ปัจจุบัน -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
               <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">ส่วนที่ 1 • ข้อมูลรัฐที่เลือก</span>
               <span id="part1-abbr-badge" class="hidden px-2 py-0.5 rounded-md bg-indigo-600 text-white text-xs font-bold">TX</span>
             </div>
 
-            <!-- Active State Header & Quick Switcher -->
             <div id="part1-header" class="space-y-1.5">
               <div class="text-center py-6 text-slate-400 space-y-1">
                 <div class="text-2xl">👆</div>
@@ -236,13 +245,11 @@
               </div>
             </div>
 
-            <!-- Dynamic Sub-Layout (Full 100% if 1 metric, 50/50 split if Both) -->
-            <div id="part1-metrics" class="hidden">
-              <!-- Rendered dynamically by JS -->
-            </div>
+            <!-- แสดงเต็ม 100% หากเลือก 1 หัวข้อ หรือแบ่งครึ่ง 50/50 หากเลือกทั้งคู่ -->
+            <div id="part1-metrics" class="hidden"></div>
           </div>
 
-          <!-- PART 2 (BOTTOM): MULTI-STATE COMPARISON PANEL -->
+          <!-- ส่วนที่ 2 (ล่าง): เปรียบเทียบหลายรัฐ -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 flex-1 flex flex-col gap-2.5 min-h-[220px]">
             <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
               <span class="text-xs font-bold text-slate-700">ส่วนที่ 2 • เปรียบเทียบข้อมูลรัฐที่เลือก</span>
@@ -264,17 +271,15 @@
         </div>
       </div>
 
-      <!-- MANDATORY DISCLAIMER BANNER -->
+      <!-- กล่องคำเตือนความคลาดเคลื่อนของข้อมูล -->
       <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-amber-950 text-xs sm:text-sm leading-relaxed shadow-sm">
         ⚠️ <strong>คำเตือน:</strong> ข้อมูลอัตราภาษีและค่าครองชีพปี 2026 เป็นเพียงค่าประมาณการเบื้องต้นเพื่อให้เห็นภาพรวมเท่านั้น <strong>ข้อมูลอาจมีความผิดพลาดหรือเปลี่ยนแปลงได้</strong> (เช่น ภาษีท้องถิ่นแต่ละเมือง หรือค่าที่พักของแต่ละนายจ้าง) โปรดตรวจสอบข้อมูลล่าสุดกับทางเอเจนซี่และสัญญาจ้างงาน (Job Offer) อีกครั้ง
       </div>
     </section>
 
-    <!-- ==================== TAB 2: QUIZ (35 QUESTIONS) ==================== -->
+    <!-- ==================== แท็บที่ 2: แบบทดสอบรัฐและงานที่แนะนำ (35 ข้อ) ==================== -->
     <section id="tab3" class="tab-pane space-y-5">
-      <!-- Quiz Intro / Container -->
       <div id="quiz-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 max-w-3xl mx-auto">
-        <!-- Header & Progress -->
         <div class="flex items-center justify-between gap-2 mb-3">
           <span id="quiz-section-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">
             หมวดที่ 1: ไลฟ์สไตล์และเมือง
@@ -285,17 +290,12 @@
           </div>
         </div>
 
-        <!-- Progress Bar -->
         <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-6">
           <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-sky-500 rounded-full transition-all duration-300" style="width: 3%"></div>
         </div>
 
-        <!-- Question Area -->
-        <div id="quiz-question-box" class="space-y-4">
-          <!-- Rendered by JS -->
-        </div>
+        <div id="quiz-question-box" class="space-y-4"></div>
 
-        <!-- Navigation Buttons -->
         <div class="flex items-center justify-between gap-3 mt-7 pt-4 border-t border-slate-100">
           <button id="quiz-prev-btn" onclick="prevQuestion()"
             class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition">
@@ -308,15 +308,12 @@
         </div>
       </div>
 
-      <!-- Results Dashboard (Hidden until completed) -->
-      <div id="quiz-result-container" class="hidden space-y-5 max-w-4xl mx-auto">
-        <!-- Rendered by JS -->
-      </div>
+      <!-- หน้าสรุปผลลัพธ์แบบทดสอบ -->
+      <div id="quiz-result-container" class="hidden space-y-5 max-w-4xl mx-auto"></div>
     </section>
 
-    <!-- ==================== TAB 4: INCOME CALCULATOR ==================== -->
+    <!-- ==================== แท็บที่ 3: คำนวณรายได้คร่าวๆ ==================== -->
     <section id="tab4" class="tab-pane space-y-5 max-w-4xl mx-auto">
-      <!-- Formula Banner -->
       <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-5 text-white shadow-md">
         <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-medium mb-1.5">💰 ประมาณการรายได้ Work & Travel</span>
         <h2 class="text-lg sm:text-xl font-bold">คำนวณรายได้คร่าวๆ</h2>
@@ -326,11 +323,11 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Inputs Column -->
+        <!-- ฝั่งกรอกตัวเลข -->
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
           <h3 class="font-bold text-slate-900 text-base border-b border-slate-100 pb-2">กรอกข้อมูลการทำงานของคุณ</h3>
 
-          <!-- Hourly Wage -->
+          <!-- เงินต่อชั่วโมง -->
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1">1. เงินที่ได้ต่อชั่วโมง ($/ชม.)</label>
             <div class="relative">
@@ -340,7 +337,7 @@
             </div>
           </div>
 
-          <!-- Hours per Week -->
+          <!-- ชั่วโมงต่อสัปดาห์ -->
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="text-sm font-semibold text-slate-700">2. จำนวนชั่วโมงที่ทำต่อ 1 สัปดาห์</label>
@@ -354,7 +351,7 @@
               class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none font-semibold text-slate-900" />
           </div>
 
-          <!-- Number of Weeks -->
+          <!-- จำนวนสัปดาห์ -->
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="text-sm font-semibold text-slate-700">3. จำนวนสัปดาห์ที่ทำงาน</label>
@@ -369,7 +366,7 @@
               class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none font-semibold text-slate-900" />
           </div>
 
-          <!-- Housing Cost -->
+          <!-- ค่าบ้าน -->
           <div>
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-1.5">
               <label class="text-sm font-semibold text-slate-700">4. ค่าบ้าน ($)</label>
@@ -388,7 +385,7 @@
             <p id="housing-helper" class="text-xs text-slate-500 mt-1">ระบบจะคูณกับจำนวนสัปดาห์ให้อัตโนมัติ</p>
           </div>
 
-          <!-- Optional Expandable Section -->
+          <!-- ตัวเลือกเสริม (ทิป / ภาษี / เรทเงินบาท) -->
           <div class="border border-slate-200 rounded-xl overflow-hidden">
             <button type="button" onclick="toggleOptionalCalc()"
               class="w-full flex items-center justify-between px-4 py-3 bg-slate-50 hover:bg-slate-100 text-sm font-semibold text-slate-700 transition">
@@ -423,17 +420,13 @@
           </div>
         </div>
 
-        <!-- Output Column -->
+        <!-- ฝั่งแสดงผลสรุปรายได้ -->
         <div class="lg:col-span-5 space-y-4">
           <div class="bg-white rounded-2xl border border-indigo-200 shadow-sm p-5 space-y-4">
             <h3 class="font-bold text-slate-900 text-base">สรุปรายได้คร่าวๆ</h3>
 
-            <!-- Live Formula Substitution -->
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed" id="calc-formula-live">
-              <!-- JS -->
-            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed" id="calc-formula-live"></div>
 
-            <!-- Breakdown -->
             <div class="space-y-2 text-sm">
               <div class="flex justify-between">
                 <span class="text-slate-600">รายได้รวมก่อนหัก (Gross)</span>
@@ -453,19 +446,15 @@
               </div>
             </div>
 
-            <!-- Highlighted Net Result -->
             <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-600 text-white text-center space-y-1 shadow-sm">
               <div class="text-xs text-sky-100 font-medium">รายได้คร่าวๆ สุทธิ (หลังหักค่าบ้าน)</div>
               <div class="text-3xl font-bold tracking-tight" id="out-net-usd">$0</div>
               <div class="text-sm font-semibold text-amber-200" id="out-net-thb">≈ ฿0 บาท</div>
             </div>
 
-            <!-- Visual Proportional Bar -->
             <div>
               <div class="text-xs font-semibold text-slate-600 mb-1.5">สัดส่วนรายได้</div>
-              <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-100" id="calc-bar">
-                <!-- JS -->
-              </div>
+              <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-100" id="calc-bar"></div>
               <div class="flex flex-wrap gap-3 mt-2 text-[11px] text-slate-600">
                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>เงินเหลือคร่าวๆ</span>
                 <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>ค่าบ้าน</span>
@@ -474,7 +463,6 @@
             </div>
           </div>
 
-          <!-- Prominent Disclaimer Banner -->
           <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-amber-950 space-y-1.5">
             <div class="font-bold text-sm flex items-center gap-1.5">
               <span>⚠️</span>
@@ -490,7 +478,7 @@
 
   </main>
 
-  <!-- Shareable Image Preview Modal -->
+  <!-- Modal พรีวิวและดาวน์โหลดรูปผลลัพธ์ PNG -->
   <div id="share-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-3 shadow-xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -514,7 +502,7 @@
     </div>
   </div>
 
-  <!-- Full-Screen Multi-State Comparison Modal -->
+  <!-- Modal ตารางเปรียบเทียบหลายรัฐแบบเต็มจอ -->
   <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
     <div class="bg-white rounded-2xl max-w-4xl w-full p-4 sm:p-6 space-y-4 shadow-2xl max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-slate-200 pb-3">
@@ -545,17 +533,17 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- แถบแจ้งเตือนด้านล่าง (Toast) -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg">
     คัดลอกผลลัพธ์เรียบร้อยแล้ว!
   </div>
 
-  <!-- Hidden Canvas for Generating Shareable PNG -->
+  <!-- Canvas ซ่อนสำหรับสร้างรูปภาพผลลัพธ์ 1080x1350 -->
   <canvas id="result-canvas" width="1080" height="1350" class="hidden"></canvas>
 
   <script>
     // =========================================================================
-    // CORE NAVIGATION & TOAST UTILITIES
+    // 1. ระบบสลับแท็บและการแจ้งเตือน (Navigation & Toast Utilities)
     // =========================================================================
     function switchTab(tabId) {
       document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
@@ -597,7 +585,7 @@
     }
 
     // =========================================================================
-    // TAB 1 DATA & INTERACTIVE US MAP (50 STATES + DC, 2026 ESTIMATES)
+    // 2. ข้อมูล 50 รัฐ + DC (อัปเดต 2026) และระบบแผนที่ Interactive
     // =========================================================================
     const usStates2026 = [
       { fips: '01', code: 'AL', name: 'Alabama', th: 'แอละแบมา', incomeTax: 5.0, incomeNote: '2%–5%', salesTax: 9.29, taxScore: 62, colIndex: 88, estMonthly: 1050, weeklyHousing: '$110–$145', minWage: 7.25, wageNote: '$7.25', watNote: 'ค่าครองชีพถูกมาก Gulf Shores ฮิตช่วง Summer แต่ Sales Tax ค่อนข้างสูง' },
@@ -660,7 +648,7 @@
       stateByCode[s.code] = s;
     });
 
-    // Small East Coast states + DC rendered as clickable callout pills on the right margin
+    // ปุ่ม Callout สำหรับรัฐขนาดเล็กฝั่งตะวันออก + D.C.
     const eastCoastCallouts = [
       { code: 'VT', y: 120 },
       { code: 'NH', y: 150 },
@@ -674,7 +662,7 @@
     ];
     const calloutSet = new Set(eastCoastCallouts.map(c => c.code));
 
-    // Fine-tuned label offsets [dx, dy] & font size for clean placement inside states
+    // ปรับตำแหน่งชื่อรัฐให้อยู่ตรงกลางสวยงาม
     const labelTweaks = {
       CA: { dx: -8, dy: 12, fs: 13 },
       FL: { dx: 14, dy: 12, fs: 11 },
@@ -697,14 +685,13 @@
       ME: { dx: 2, dy: 2, fs: 10 }
     };
 
-    // Interactive Map State
     let showTaxMetric = true;
     let showColMetric = true;
-    let selectedStateCodes = ['TX', 'CA']; // Pre-select 2 popular states so user immediately sees Part 1 & Part 2 in action!
+    let selectedStateCodes = ['TX', 'CA'];
     let activeStateCode = 'TX';
     let mapSvg = null;
 
-    // Color Interpolators
+    // เฉดสีไล่ระดับสำหรับ Tax (แดง) และ ค่าครองชีพ (เขียว)
     const redScale = d3.scaleLinear().domain([0, 100]).range(['#fee2e2', '#7f1d1d']).clamp(true);
     const greenScale = d3.scaleLinear().domain([84, 180]).range(['#dcfce7', '#14532d']).clamp(true);
 
@@ -712,7 +699,7 @@
       if (!st) return '#ffffff';
       if (showTaxMetric && !showColMetric) return redScale(st.taxScore);
       if (!showTaxMetric && showColMetric) return greenScale(st.colIndex);
-      return '#ffffff'; // Both checked -> Crisp normal white
+      return '#ffffff';
     }
 
     function getStateTextColor(st) {
@@ -751,7 +738,6 @@
     function handleMetricToggle(which) {
       const taxEl = document.getElementById('toggle-tax');
       const colEl = document.getElementById('toggle-col');
-      // Keep at least one checked
       if (!taxEl.checked && !colEl.checked) {
         if (which === 'tax') taxEl.checked = true;
         else colEl.checked = true;
@@ -771,7 +757,6 @@
         selectedStateCodes.push(code);
         activeStateCode = code;
       } else {
-        // If already selected and not active, focus it; if already active, remove it
         if (activeStateCode !== code) {
           activeStateCode = code;
         } else {
@@ -826,7 +811,7 @@
 
         const mapGroup = mapSvg.append('g');
 
-        // Draw State Polygons
+        // วาดขอบเขตรัฐทั้งหมด
         mapGroup.selectAll('path.map-state')
           .data(statesGeo.filter(d => stateByFips[String(d.id).padStart(2, '0')]))
           .enter()
@@ -846,7 +831,7 @@
           })
           .on('mouseleave', hideMapTooltip);
 
-        // Draw Uppercase State Names directly on larger states
+        // วาดชื่อรัฐตัวพิมพ์ใหญ่บนพื้นที่รัฐ
         mapGroup.selectAll('text.map-label')
           .data(statesGeo.filter(d => {
             const st = stateByFips[String(d.id).padStart(2, '0')];
@@ -873,7 +858,7 @@
             return st.name.toUpperCase();
           });
 
-        // Draw East Coast + DC Callout Pills & Leader Lines
+        // วาดปุ่ม Callout ด้านขวาสำหรับรัฐเล็กฝั่งตะวันออก + D.C.
         const calloutLayer = mapSvg.append('g');
         const pillX = 932;
 
@@ -929,7 +914,6 @@
     }
 
     function updateMapVisuals() {
-      // Update Mode Badge & Legend
       const modeBadge = document.getElementById('map-mode-badge');
       const legend = document.getElementById('map-legend');
       const legendTitle = document.getElementById('map-legend-title');
@@ -954,7 +938,6 @@
 
       if (!mapSvg) return;
 
-      // Update Polygon Fills & Selection Borders
       mapSvg.selectAll('path.map-state')
         .attr('fill', function() {
           const st = stateByCode[this.getAttribute('data-code')];
@@ -968,14 +951,12 @@
           return this.getAttribute('data-code') === activeStateCode;
         });
 
-      // Update State Label Contrast
       mapSvg.selectAll('text.map-label')
         .attr('fill', function() {
           const st = stateByCode[this.getAttribute('data-code')];
           return getStateTextColor(st);
         });
 
-      // Update Callout Pills
       mapSvg.selectAll('rect.callout-pill')
         .attr('fill', function() {
           const st = stateByCode[this.getAttribute('data-code')];
@@ -1032,7 +1013,7 @@
       const part1Metrics = document.getElementById('part1-metrics');
       const abbrBadge = document.getElementById('part1-abbr-badge');
 
-      // PART 1: Active State Info
+      // ส่วนที่ 1: ข้อมูลรัฐที่โฟกัสอยู่
       if (!activeStateCode || !stateByCode[activeStateCode]) {
         abbrBadge.classList.add('hidden');
         part1Metrics.classList.add('hidden');
@@ -1048,7 +1029,6 @@
         abbrBadge.textContent = st.code;
         abbrBadge.classList.remove('hidden');
 
-        // Quick switcher pills if multiple states selected
         const switcherHtml = selectedStateCodes.length > 1 ? `
           <div class="flex flex-wrap gap-1 pt-1">
             ${selectedStateCodes.map(c => `
@@ -1108,7 +1088,6 @@
 
         part1Metrics.classList.remove('hidden');
         if (showTaxMetric && showColMetric) {
-          // 50/50 side-by-side split
           part1Metrics.innerHTML = `
             <div class="grid grid-cols-2 gap-2">
               ${taxCardHtml}
@@ -1119,7 +1098,6 @@
             </div>
           `;
         } else if (showTaxMetric) {
-          // 100% Full-width Tax
           part1Metrics.innerHTML = `
             <div class="grid grid-cols-1">
               ${taxCardHtml}
@@ -1129,7 +1107,6 @@
             </div>
           `;
         } else {
-          // 100% Full-width COL
           part1Metrics.innerHTML = `
             <div class="grid grid-cols-1">
               ${colCardHtml}
@@ -1141,7 +1118,7 @@
         }
       }
 
-      // PART 2: Multi-State Comparison Panel
+      // ส่วนที่ 2: เปรียบเทียบหลายรัฐ
       const part2Count = document.getElementById('part2-count');
       const part2List = document.getElementById('part2-compare-list');
       const btnExpand = document.getElementById('btn-expand-compare');
@@ -1242,15 +1219,10 @@
     }
 
     // =========================================================================
-    // TAB 3 DATA: 35-QUESTION PERSONALITY & WAT MATCHING QUIZ
+    // 3. ข้อมูลและระบบแบบทดสอบ 35 ข้อ (Personality & WAT Matching Quiz)
     // =========================================================================
-    // Score keys:
-    // Cities: urban, mid, nature
-    // Jobs: fb (Food & Beverage/Tips), park (Amusement/Outdoor), retail (Retail/Service),
-    //       hotel (Hospitality/Front Desk), boh (Back of House/Routine), lodge (Nature/Resort Lodge)
-    // Prefs: cold, warm, save, travel
     const quizQuestions = [
-      // Section 1: ไลฟ์สไตล์และเมือง (Q1-Q7)
+      // หมวดที่ 1: ไลฟ์สไตล์และเมือง (ข้อ 1–7)
       {
         section: 'หมวดที่ 1: ไลฟ์สไตล์และเมือง',
         q: '1. ภาพฝันตอนตื่นเช้าที่อเมริกาของคุณคือแบบไหน?',
@@ -1323,7 +1295,7 @@
         ]
       },
 
-      // Section 2: สภาพอากาศและธรรมชาติ (Q8-Q14)
+      // หมวดที่ 2: สภาพอากาศและธรรมชาติ (ข้อ 8–14)
       {
         section: 'หมวดที่ 2: สภาพอากาศและธรรมชาติ',
         q: '8. อุณหภูมิและสภาพอากาศแบบไหนที่คุณอยู่แล้วมีความสุขที่สุด?',
@@ -1396,7 +1368,7 @@
         ]
       },
 
-      // Section 3: สไตล์การทำงานและภาษา (Q15-Q22)
+      // หมวดที่ 3: สไตล์การทำงานและภาษา (ข้อ 15–22)
       {
         section: 'หมวดที่ 3: สไตล์การทำงานและภาษา',
         q: '15. ระดับความมั่นใจในการสื่อสารภาษาอังกฤษของคุณตอนนี้?',
@@ -1408,7 +1380,7 @@
         ]
       },
       {
-        section: 'หมวดที่ 3: สภาพอากาศและธรรมชาติ',
+        section: 'หมวดที่ 3: สไตล์การทำงานและภาษา',
         q: '16. สไตล์งานที่ "คุณคิดว่าทำได้ดีและรับได้" คือข้อไหนบ้าง? (เลือกได้มากกว่า 1 ข้อ)',
         multi: true,
         options: [
@@ -1450,7 +1422,7 @@
         ]
       },
       {
-        section: 'หมวดที่ 3: สภาพอากาศและธรรมชาติ',
+        section: 'หมวดที่ 3: สไตล์การทำงานและภาษา',
         q: '20. ถ้างานต้อง "ว่ายน้ำเป็น" (เช่น Lifeguard) คุณโอเคไหม?',
         multi: false,
         options: [
@@ -1480,7 +1452,7 @@
         ]
       },
 
-      // Section 4: การเงินและเป้าหมาย (Q23-Q28)
+      // หมวดที่ 4: การเงินและเป้าหมาย (ข้อ 23–28)
       {
         section: 'หมวดที่ 4: การเงินและเป้าหมาย',
         q: '23. เป้าหมายอันดับ 1 ของการไป Work & Travel ครั้งนี้คืออะไร?',
@@ -1543,7 +1515,7 @@
         ]
       },
 
-      // Section 5: นิสัยส่วนตัวและสถานการณ์จำลอง (Q29-Q35)
+      // หมวดที่ 5: นิสัยส่วนตัวและสถานการณ์จำลอง (ข้อ 29–35)
       {
         section: 'หมวดที่ 5: นิสัยส่วนตัวและสถานการณ์จำลอง',
         q: '29. ถ้าลูกค้าชาวอเมริกันหงุดหงิดและคอมเพลนเสียงดัง คุณจะรับมืออย่างไร?',
@@ -1618,7 +1590,7 @@
     ];
 
     let currentQIndex = 0;
-    let quizAnswers = {}; // { qIndex: [optionIndices] }
+    let quizAnswers = {};
     let latestQuizResult = null;
 
     function renderQuizQuestion() {
@@ -1709,7 +1681,7 @@
       renderQuizQuestion();
     }
 
-    // State & Job recommendation databases
+    // ฐานข้อมูลรัฐและสายงานแนะนำ
     const stateCatalog = [
       { name: 'California', th: 'แคลิฟอร์เนีย', city: 'urban', climate: 'warm', budget: 'travel', tag: 'Min Wage $16.90 • เมืองใหญ่+ทะเล', desc: 'ครบทั้งแสงสี ชายหาด สวนสนุก อาหารเอเชียหาง่าย เหมาะกับสายเที่ยวและชอบความสะดวก' },
       { name: 'New York', th: 'นิวยอร์ก', city: 'urban', climate: 'cold', budget: 'travel', tag: 'Min Wage $16–17 • เมืองระดับโลก', desc: 'ชีวิตคึกคัก เดินทางสะดวก มีทั้งโซน NYC และ Upstate ที่น่าค้นหา' },
@@ -1717,9 +1689,9 @@
       { name: 'Nevada', th: 'เนวาดา', city: 'urban', climate: 'warm', budget: 'save', tag: '0% Income Tax • เมืองบันเทิง/รีสอร์ท', desc: 'Las Vegas และ Lake Tahoe งานโรงแรม/ร้านอาหารทิปดี ไม่มีภาษีเงินได้รัฐ' },
       { name: 'Florida', th: 'ฟลอริดา', city: 'mid', climate: 'warm', budget: 'save', tag: '0% Income Tax • เที่ยวได้ทั้งปี', desc: 'ทะเลสวย สวนสนุกระดับโลก งานเยอะทั้ง Spring และ Summer แถมไม่เสีย State Tax' },
       { name: 'Texas', th: 'เท็กซัส', city: 'mid', climate: 'warm', budget: 'save', tag: '0% Income Tax • ค่าครองชีพถูก', desc: 'ค่าครองชีพต่ำ ไม่มีภาษีเงินได้รัฐ คนท้องถิ่นเฟรนด์ลี่ เหมาะเก็บเงิน' },
-      { name: 'Wisconsin', th: 'วิสคอนซิน', city: 'mid', climate: 'cold', budget: 'save', tag: 'COL 96.5 • เมืองสวนน้ำ Dells', desc: 'เมืองตากอากาศยอดฮิต หางานสองง่าย ค่าครองชีพไม่แพง อากาศ Summer กำลังดี' },
-      { name: 'Virginia', th: 'เวอร์จิเนีย', city: 'mid', climate: 'warm', budget: 'travel', tag: 'COL 99.1 • ชายหาด & สวนสนุก', desc: 'Virginia Beach และ Busch Gardens บาลานซ์ดีมาก ใกล้ D.C. เที่ยวง่าย' },
-      { name: 'Tennessee', th: 'เทนเนสซี', city: 'mid', climate: 'warm', budget: 'save', tag: '0% Income Tax • COL 90.4', desc: 'เมืองท่องเที่ยวภูเขา Pigeon Forge และเมืองดนตรี Nashville เก็บเงินง่าย ภาษี 0%' },
+      { name: 'Wisconsin', th: 'วิสคอนซิน', city: 'mid', climate: 'cold', budget: 'save', tag: 'COL 97 • เมืองสวนน้ำ Dells', desc: 'เมืองตากอากาศยอดฮิต หางานสองง่าย ค่าครองชีพไม่แพง อากาศ Summer กำลังดี' },
+      { name: 'Virginia', th: 'เวอร์จิเนีย', city: 'mid', climate: 'warm', budget: 'travel', tag: 'COL 99 • ชายหาด & สวนสนุก', desc: 'Virginia Beach และ Busch Gardens บาลานซ์ดีมาก ใกล้ D.C. เที่ยวง่าย' },
+      { name: 'Tennessee', th: 'เทนเนสซี', city: 'mid', climate: 'warm', budget: 'save', tag: '0% Income Tax • COL 90', desc: 'เมืองท่องเที่ยวภูเขา Pigeon Forge และเมืองดนตรี Nashville เก็บเงินง่าย ภาษี 0%' },
       { name: 'New Jersey', th: 'นิวเจอร์ซีย์', city: 'mid', climate: 'warm', budget: 'travel', tag: 'Min Wage $15.92 • ใกล้ NYC', desc: 'ชายหาด Jersey Shore คึกคักมาก ค่าแรงดี เดินทางเข้า NYC สะดวกสุดๆ' },
       { name: 'Wyoming', th: 'ไวโอมิง', city: 'nature', climate: 'cold', budget: 'save', tag: '0% Income Tax • Yellowstone', desc: 'อุทยานระดับโลก อากาศเย็น สงบ เก็บเงินง่ายมากเพราะไม่มีที่ให้ช้อปปิ้ง แถมภาษี 0%' },
       { name: 'Alaska', th: 'อะแลสกา', city: 'nature', climate: 'cold', budget: 'save', tag: '0% Income Tax • 0% Sales Tax', desc: 'ธรรมชาติอลังการ งานรีสอร์ท/เรือ/โรงงานปลา OT แน่น เก็บเงินได้เป็นกอบเป็นกำ' },
@@ -1749,7 +1721,6 @@
         });
       });
 
-      // City Percentages
       const citySum = (totals.urban + totals.mid + totals.nature) || 1;
       const urbanPct = Math.round((totals.urban / citySum) * 100);
       const midPct = Math.round((totals.mid / citySum) * 100);
@@ -1765,7 +1736,6 @@
       const prefClimate = totals.cold >= totals.warm ? 'cold' : 'warm';
       const prefBudget = totals.save >= totals.travel ? 'save' : 'travel';
 
-      // Score States
       const scoredStates = stateCatalog.map(st => {
         let score = 50;
         if (st.city === primaryCity.key) score += 28;
@@ -1775,7 +1745,6 @@
         return { ...st, match: Math.min(99, score) };
       }).sort((a, b) => b.match - a.match).slice(0, 4);
 
-      // Score Jobs
       const maxJobScore = Math.max(totals.fb, totals.park, totals.retail, totals.hotel, totals.boh, totals.lodge, 1);
       const scoredJobs = jobCatalog.map(j => {
         const raw = totals[j.id] || 0;
@@ -1803,7 +1772,6 @@
       container.classList.remove('hidden');
 
       container.innerHTML = `
-        <!-- Hero Archetype Card -->
         <div class="bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-600 rounded-2xl p-6 sm:p-8 text-white shadow-lg">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
@@ -1817,7 +1785,6 @@
             </div>
           </div>
 
-          <!-- 3-Axis City Bars -->
           <div class="mt-6 bg-white/10 backdrop-blur rounded-2xl p-4 space-y-3">
             <div class="text-xs font-semibold text-sky-100">สัดส่วนความเหมาะสมของสไตล์เมือง</div>
             <div class="space-y-2.5 text-xs sm:text-sm">
@@ -1836,7 +1803,6 @@
             </div>
           </div>
 
-          <!-- Share Buttons -->
           <div class="mt-5 flex flex-wrap gap-2.5">
             <button onclick="generateShareImage()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 shadow-sm transition">
               📸 บันทึกรูปภาพผลลัพธ์ (PNG)
@@ -1850,7 +1816,6 @@
           </div>
         </div>
 
-        <!-- Top 4 Recommended States -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
           <h3 class="text-lg font-bold text-slate-900 mb-3">🗺️ 4 รัฐที่แนะนำสำหรับคุณ</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -1873,7 +1838,6 @@
           </div>
         </div>
 
-        <!-- Top 3 Recommended Jobs -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
           <h3 class="text-lg font-bold text-slate-900 mb-3">💼 3 สายงาน Work & Travel ที่เหมาะกับคุณ</h3>
           <div class="space-y-3">
@@ -1901,7 +1865,6 @@
       container.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    // Share Text via Web Share API or Fallback Copy
     function shareTextResult() {
       if (!latestQuizResult) return;
       const r = latestQuizResult;
@@ -1935,14 +1898,13 @@
       document.body.removeChild(ta);
     }
 
-    // Generate Shareable PNG on Canvas (1080x1350)
+    // สร้างรูปภาพผลลัพธ์ขนาด 1080x1350 สำหรับแชร์บนโซเชียล
     function generateShareImage() {
       if (!latestQuizResult) return;
       const r = latestQuizResult;
       const canvas = document.getElementById('result-canvas');
       const ctx = canvas.getContext('2d');
 
-      // Background Gradient
       const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
       grad.addColorStop(0, '#312e81');
       grad.addColorStop(0.5, '#4f46e5');
@@ -1950,12 +1912,10 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1080, 1350);
 
-      // Decorative circles
       ctx.fillStyle = 'rgba(255,255,255,0.06)';
       ctx.beginPath(); ctx.arc(950, 140, 220, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(120, 1220, 260, 0, Math.PI * 2); ctx.fill();
 
-      // Header
       ctx.fillStyle = '#e0f2fe';
       ctx.font = '600 32px Prompt, sans-serif';
       ctx.fillText('✈️ WORK & TRAVEL USA 2026–2027', 70, 105);
@@ -1964,7 +1924,6 @@
       ctx.font = '700 54px Prompt, sans-serif';
       ctx.fillText('สไตล์เมืองที่ใช่สำหรับฉัน', 70, 180);
 
-      // Main Archetype Card
       roundRect(ctx, 60, 220, 960, 250, 32, 'rgba(255,255,255,0.14)');
       ctx.fillStyle = '#fde047';
       ctx.font = '700 44px Prompt, sans-serif';
@@ -1974,12 +1933,10 @@
       ctx.font = '500 28px Prompt, sans-serif';
       ctx.fillText(`🌡️ ${r.prefClimate}   •   🎯 ${r.prefBudget}`, 100, 365);
 
-      // Mini bars
       ctx.font = '600 26px Prompt, sans-serif';
       ctx.fillStyle = '#ffffff';
       ctx.fillText(`🏙️ ในเมือง ${r.urbanPct}%   |   🏖️ เมืองกลาง ${r.midPct}%   |   🏔️ ธรรมชาติ ${r.naturePct}%`, 100, 425);
 
-      // Top 3 States Box
       roundRect(ctx, 60, 505, 960, 340, 32, '#ffffff');
       ctx.fillStyle = '#1e1b4b';
       ctx.font = '700 36px Prompt, sans-serif';
@@ -1995,7 +1952,6 @@
         ctx.fillText(`${st.match}%`, 910, y);
       });
 
-      // Top 3 Jobs Box
       roundRect(ctx, 60, 880, 960, 340, 32, '#ffffff');
       ctx.fillStyle = '#1e1b4b';
       ctx.font = '700 36px Prompt, sans-serif';
@@ -2011,7 +1967,6 @@
         ctx.fillText(`${j.match}%`, 910, y);
       });
 
-      // Footer
       ctx.fillStyle = 'rgba(255,255,255,0.85)';
       ctx.font = '500 26px Prompt, sans-serif';
       ctx.fillText('Work & Travel USA 2026–2027 Guide • #WAT2026', 240, 1295);
@@ -2039,9 +1994,9 @@
     }
 
     // =========================================================================
-    // TAB 4: INCOME CALCULATOR
+    // 4. ระบบคำนวณรายได้คร่าวๆ (Income Calculator)
     // =========================================================================
-    let housingMode = 'week'; // 'week' or 'total'
+    let housingMode = 'week';
 
     function setVal(id, val) {
       document.getElementById(id).value = val;
@@ -2099,7 +2054,6 @@
       const netUsd = totalGross - totalHousing - estTax;
       const netThb = netUsd * rate;
 
-      // Live Formula Text
       const housingExpr = housingMode === 'week'
         ? `(${fmtUSD(housingInput)} × ${weeks} สัปดาห์ = ${fmtUSD(totalHousing)})`
         : fmtUSD(totalHousing);
@@ -2136,7 +2090,6 @@
       document.getElementById('out-net-usd').textContent = fmtUSD(netUsd);
       document.getElementById('out-net-thb').textContent = `≈ ฿${Math.round(netThb).toLocaleString('en-US')} บาท (เรท ${rate})`;
 
-      // Proportional Bar
       const base = Math.max(totalGross, totalHousing + estTax, 1);
       const netPct = Math.max(0, (netUsd / base) * 100);
       const housePct = Math.min(100, (totalHousing / base) * 100);
@@ -2150,7 +2103,7 @@
     }
 
     // =========================================================================
-    // INITIALIZE APP
+    // 5. เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บเสร็จ
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       populateMapDatalist();
